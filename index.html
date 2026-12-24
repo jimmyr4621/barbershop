@@ -4,72 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tall Pole Barbershop</title>
-<meta name="description" content="Sample one-page website for a made-up barbershop called Tall Pole. Visitors see services and prices, pick a service, barber, day and time in a booking form, and check opening hours. Illustrated red brick storefront on a sky blue ground. Also known as a barber website demo, small business landing page or portfolio sample.">
+<meta name="description" content="Sample barbershop website with prices, online booking, barbers and opening hours in English, Spanish and Chinese.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tall Pole Barbershop">
+<meta property="og:description" content="Prices, online booking and hours in English, Spanish and Chinese. A sample website for a made-up barbershop.">
+<meta property="og:url" content="https://jimmyr4621.github.io/barbershop/">
+<meta property="og:image" content="https://jimmyr4621.github.io/barbershop/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Drawing of a red brick barbershop with a striped awning and barber pole">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='2' width='14' height='28' rx='4' fill='%23fff' stroke='%2314212a' stroke-width='2'/%3E%3Cpath d='M10 12l12-7v5l-12 7zM10 26l12-7v5l-9 5z' fill='%23cf3327'/%3E%3Cpath d='M10 19l12-7v4l-12 7z' fill='%232478a5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
 --sky:light-dark(#9ad4ec,#17394a);--sky2:light-dark(#d3eef7,#2b5a6c);--bg:light-dark(#fff,#10191d);--ink:light-dark(#14212a,#eef6f9);
---soft:light-dark(#4a5a64,#afc1ca);--line:light-dark(#cfdadf,#33464f);--red:#cf3327;--wall:light-dark(#cf3f31,#8e2a22);--wall2:light-dark(#b23226,#74201a);
---pave:light-dark(#5d6b73,#0b1114);--glass:light-dark(#e9f7fb,#ffd98a);--glass2:light-dark(#b9dfea,#e9a94f);--field:light-dark(#fff,#1a272d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--soft:light-dark(#4a5a64,#afc1ca);--line:light-dark(#cfdadf,#33464f);--red:#c93025;--blue:light-dark(#1f6a93,#174e6d);--wall:light-dark(#cf3f31,#8e2a22);--wall2:light-dark(#b23226,#74201a);
+--pave:light-dark(#5d6b73,#0b1114);--glass:light-dark(#e9f7fb,#ffd98a);--glass2:light-dark(#b9dfea,#e9a94f);--field:light-dark(#fff,#1a272d);
+--big:"Bowlby One",Impact,"PingFang SC","Microsoft YaHei",sans-serif;--txt:Figtree,system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,42px)}
-p{margin:0;max-width:60ch}a{color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--txt);overflow-x:clip}
+h1,h2{font-family:var(--big);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+:lang(zh) h1,:lang(zh) h2{font-weight:800}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{margin:0;font-size:20px;line-height:1.3}
+p{margin:0;max-width:60ch}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
 .band{padding-block:clamp(44px,6vw,84px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:6px;background:var(--red);color:#fff;font:700 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border:0;border-radius:6px;background:var(--red);color:#fff;font:700 17px var(--txt);text-decoration:none}
 .btn:hover{background:#ad261c}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.alt:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 .hero{background:linear-gradient(var(--sky),var(--sky2));position:relative}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:34px;background:var(--pave)}
-nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:14px}
-nav b{font:400 20px "Bowlby One",Impact,sans-serif;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:14px}
+nav b{font:400 20px var(--big);margin-right:auto}
 nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+.lang{display:flex;border-radius:6px;background:light-dark(#fff,#10191d);padding:3px}
+.lang button{border:0;background:none;min-width:44px;min-height:40px;padding:0 10px;border-radius:4px;font-weight:700;font-size:15px}
+.lang [aria-pressed=true]{background:#14212a;color:#fff}
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end}
 .say{align-self:center;display:grid;gap:20px;justify-items:start;padding-block:24px 64px}
 .say p{font-size:19px}
+.state{display:flex;align-items:center;gap:9px;font-weight:700}
+.state::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.state.on::before{background:#1c8a4b;box-shadow:0 0 0 4px #1c8a4b40}
 .top svg{display:block;width:100%;height:auto;position:relative;z-index:1}
 
 .price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:28px}
 .price div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:18px 0;border-top:2px solid var(--line)}
-.price b{font-size:20px}.price strong{font:400 26px/1.1 "Bowlby One",Impact,sans-serif}
+.price b{font-size:20px}.price strong{font:400 26px/1.1 var(--big)}
 .price span{color:var(--soft)}.price div>:nth-child(even){text-align:right}
+
+.cuts{background:var(--blue);color:#fff}.cuts :focus-visible{outline-color:#fff}
+.head{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;justify-content:space-between}
+.head p{margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:30px}
+figure{margin:0}figure svg{display:block;width:100%;height:auto;border-radius:8px}
+figcaption{font-weight:700;margin-top:8px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:30px}
+.team svg{display:block;width:100%;height:auto;border-radius:8px}
+.team article{display:grid;gap:12px;align-content:start}.team p{color:var(--soft)}
+.team .btn{justify-self:start;min-height:46px;padding:0 18px}
 
 .book{background:var(--red);color:#fff}
 .book .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
 .book p{margin-top:14px}
 form{background:var(--bg);color:var(--ink);border-radius:8px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,select{width:100%;min-height:48px;padding:0 12px;border:2px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);font:16px Figtree,system-ui,sans-serif}
+input,select{width:100%;min-height:48px;padding:0 12px;border:2px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);font:16px var(--txt)}
 .end{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
-#sum{font-weight:600}#done{grid-column:1/-1;margin:0;padding:14px 16px;border-radius:6px;background:var(--sky2)}#done:empty{display:none}
+#sum{font-weight:600}#done{grid-column:1/-1;margin:0;max-width:none;padding:14px 16px;border-radius:6px;background:var(--sky2)}#done:empty{display:none}
 .book :focus-visible{outline-color:#fff}.book form :focus-visible{outline-color:var(--ink)}
 
 .visit{background:var(--sky2)}
 .visit .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
-dl{margin:24px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
-dd{margin:0}.now{font-weight:700}
-.big{font:400 clamp(22px,3vw,30px)/1.2 "Bowlby One",Impact,sans-serif;margin:24px 0 12px}
-.visit ul{margin:20px 0 0;padding-left:20px}
+.visit .state{margin-top:16px}
+dl{margin:18px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+dd{margin:0;text-align:right}.now{font-weight:700}
+.big{font:400 clamp(22px,3vw,30px)/1.2 var(--big);margin:22px 0 10px}
+.visit ul{margin:20px 0 24px;padding-left:20px}
 footer{background:#14212a;color:#eef6f9;padding-block:28px;font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
-@media(max-width:820px){.top,.book .in{grid-template-columns:minmax(0,1fr)}.top{gap:0}.say{padding-block:20px 28px}}
-@media(max-width:600px){.price,.visit .in,form{grid-template-columns:minmax(0,1fr)}nav b{flex-basis:100%}.end .btn{width:100%}}
+.bar{display:none}
+#toast{position:fixed;z-index:6;left:50%;bottom:28px;translate:-50% 0;width:max-content;max-width:min(440px,calc(100vw - 32px));padding:14px 18px;border-radius:8px;background:#14212a;color:#fff;box-shadow:0 0 0 2px #fff,0 10px 30px #0006;font-weight:600}
+#toast:empty{display:none}
+@media(max-width:820px){.top,.book .in{grid-template-columns:minmax(0,1fr)}.top{gap:0}.say{padding-block:14px 26px}
+nav a{order:3}nav b{flex:1 1 calc(100% - 200px)}
+body{padding-bottom:64px}
+.bar{display:grid;grid-template-columns:1fr 1.35fr 1fr;position:fixed;z-index:5;inset:auto 0 0;background:#14212a;color:#fff;box-shadow:0 -2px 12px #0004}
+.bar>*{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:0 4px;white-space:nowrap;border:0;background:none;font:700 16px var(--txt);text-decoration:none;color:#fff}
+.bar a{background:var(--red)}.bar :focus-visible{outline:3px solid #fff;outline-offset:-5px}
+#toast{bottom:80px}}
+@media(max-width:600px){.price,.visit .in,form{grid-template-columns:minmax(0,1fr)}.end .btn{width:100%}
+nav{gap:0 20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.team{grid-template-columns:minmax(0,1fr)}.team article{grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}.team article>div{display:grid;gap:8px}}
+@media(min-width:601px){.team article>div{display:grid;gap:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="in">
-<nav><b>Tall Pole</b><a href="#prices">Prices</a><a href="#book">Book</a><a href="#visit">Hours and location</a></nav>
+<nav><b>Tall Pole</b><a href="#prices" data-t="nPrices">Prices</a><a href="#cuts" data-t="nCuts">Cuts</a><a href="#barbers" data-t="nTeam">Barbers</a><a href="#visit" data-t="nHours">Hours</a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="0" lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="1" lang="es" aria-pressed="false" aria-label="Español">ES</button><button type="button" data-l="2" lang="zh" aria-pressed="false">中文</button></div></nav>
 <div class="top">
 <div class="say">
-<h1>Fresh cuts on Alder Street</h1>
-<p>Haircuts, fades and beard trims. Book a chair in under a minute, or walk in and we'll fit you in when we can.</p>
-<a class="btn" href="#book">Book a cut</a>
+<h1 data-t="h1">Fresh cuts on Alder Street</h1>
+<p data-t="lead">Haircuts, fades and beard trims. Book a chair in under a minute, or walk in and we'll fit you in when we can.</p>
+<div class="state"></div>
+<div class="row"><a class="btn" href="#book" data-t="bookCut">Book a cut</a><a class="btn alt" href="#prices" data-t="seePrices">See prices</a></div>
 </div>
 <svg viewBox="0 0 720 540" role="img" aria-label="Red brick barbershop with a striped awning, a barber pole and a chair in the window">
 <defs>
@@ -100,7 +146,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
 <rect x="130" y="450" width="362" height="13" fill="#f4f8f9"/><rect x="130" y="463" width="362" height="6" opacity=".25"/>
 <!-- door -->
 <rect x="516" y="224" width="132" height="284" fill="#14212a"/><rect x="528" y="236" width="108" height="272" fill="#2478a5"/><rect x="542" y="252" width="80" height="166" fill="url(#gl)"/><path d="M592 252h22l-60 166h-12v-28z" fill="#fff" opacity=".25"/>
-<rect x="554" y="300" width="56" height="30" rx="3" fill="#fff"/><text x="582" y="321" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="17" fill="#cf3327">Open</text>
+<rect x="554" y="300" width="56" height="30" rx="3" fill="#fff"/><text x="582" y="321" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="14" fill="#cf3327" id="sign">Open</text>
 <rect x="542" y="436" width="80" height="54" fill="#1b628a"/><circle cx="550" cy="428" r="5" fill="#f4f8f9"/><rect x="506" y="500" width="152" height="10" fill="#cbd6db"/>
 <!-- awning -->
 <path d="M122 226H666V244H122z" opacity=".28"/>
@@ -114,61 +160,150 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betwee
 </div></div></header>
 
 <main>
-<section class="band" id="prices"><div class="in"><h2>Services and prices</h2><div class="price" id="list"></div></div></section>
+<section class="band" id="prices"><div class="in"><h2 data-t="hPrices">Services and prices</h2><div class="price" id="list"></div></div></section>
+
+<section class="band cuts" id="cuts"><div class="in">
+<div class="head"><div><h2 data-t="hCuts">Recent cuts</h2><p data-t="pCuts">Sample drawings. Your own photos go here.</p></div>
+<button type="button" class="btn alt" data-demo="dIg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg><span data-t="ig">Follow us on Instagram</span></button></div>
+<div class="grid" id="gallery"></div></div></section>
+
+<section class="band" id="barbers"><div class="in"><h2 data-t="hTeam">Meet the barbers</h2><div class="team" id="team"></div></div></section>
 
 <section class="band book" id="book"><div class="in">
-<div><h2>Book your chair</h2><p>Pick a service, a barber and a time. You pay at the shop after your cut.</p><p>Need to change something? Call <a href="tel:+15555550142">(555) 555-0142</a>.</p></div>
+<div><h2 data-t="hBook">Book your chair</h2><p data-t="pBook">Pick a service, a barber and a time. You pay at the shop after your cut.</p><p><span data-t="pChange">Need to change something? Call</span> (555) 555-0142</p></div>
 <form id="form">
-<label for="service">Service<select id="service"></select></label>
-<label for="barber">Barber<select id="barber"><option>First available</option><option>Marcus</option><option>Dee</option><option>Sam</option></select></label>
-<label for="day">Day<select id="day"></select></label>
-<label for="time">Time<select id="time"></select></label>
-<label for="who">Your name<input id="who" autocomplete="name" required></label>
-<label for="phone">Phone number<input id="phone" type="tel" autocomplete="tel" required></label>
-<div class="end"><span id="sum"></span><button class="btn">Request booking</button></div>
+<label for="service"><span data-t="lService">Service</span><select id="service"></select></label>
+<label for="barber"><span data-t="lBarber">Barber</span><select id="barber"></select></label>
+<label for="day"><span data-t="lDay">Day</span><select id="day"></select></label>
+<label for="time"><span data-t="lTime">Time</span><select id="time"></select></label>
+<label for="who"><span data-t="lName">Your name</span><input id="who" autocomplete="name" required></label>
+<label for="phone"><span data-t="lPhone">Phone number</span><input id="phone" type="tel" autocomplete="tel" required></label>
+<div class="end"><span id="sum"></span><button class="btn" data-t="send">Request booking</button></div>
 <p id="done" role="status"></p>
 </form></div></section>
 
 <section class="band visit" id="visit"><div class="in">
-<div><h2>Opening hours</h2><dl id="hours"></dl></div>
-<div><h2>Find us</h2><p class="big">214 Alder Street</p><p>On the corner, under the red, white and blue pole.</p><p class="big"><a href="tel:+15555550142">(555) 555-0142</a></p>
-<ul><li>Walk-ins welcome when a chair is free</li><li>Cash and cards accepted</li><li>Street parking out front</li></ul></div>
+<div><h2 data-t="hHours">Opening hours</h2><div class="state"></div><dl id="hours"></dl></div>
+<div><h2 data-t="hFind">Find us</h2><p class="big">214 Alder Street</p><p data-t="pFind">On the corner, under the red, white and blue pole.</p><p class="big">(555) 555-0142</p>
+<ul><li data-t="i1">Walk-ins welcome when a chair is free</li><li data-t="i2">Cash and cards accepted</li><li data-t="i3">Street parking out front</li></ul>
+<div class="row"><button type="button" class="btn" data-demo="dMap" data-t="getDir">Get directions</button><button type="button" class="btn alt" data-demo="dCall" data-t="callShop">Call the shop</button></div></div>
 </div></section>
 </main>
-<footer><div class="in"><span>Tall Pole Barbershop, 214 Alder Street</span><span>Sample website. The shop, people, prices and contact details are made up.</span></div></footer>
+<footer><div class="in"><span>Tall Pole Barbershop, 214 Alder Street</span><span data-t="foot">Sample website. The shop, people, prices and contact details are made up.</span></div></footer>
+<div class="bar"><button type="button" data-demo="dCall"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 2.5l3 .1 1.5 5-2.300 1.800a13 13 0 0 0 5.800 5.800l1.800-2.300 5 1.500.1 3c0 2.200-1.900 3.900-4 3.600C9.500 20 4 14.500 3 6.500 2.700 4.400 4.400 2.500 6.600 2.500z"/></svg><span data-t="call">Call</span></button><button type="button" data-demo="dMap"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600z"/></svg><span data-t="dir">Directions</span></button><a href="#book" data-t="book">Book</a></div>
+<div id="toast" role="status"></div>
 
 <script>
 {
-// To reuse this site, change these lists, then the name, address and phone in the page above.
+// Every text is [English, Spanish, Chinese]. To reuse this site, change these lists plus the name, address and phone in the page above.
+const T={
+nPrices:['Prices','Precios','价格'],nCuts:['Cuts','Cortes','作品'],nTeam:['Barbers','Barberos','理发师'],nHours:['Hours','Horario','营业时间'],
+h1:['Fresh cuts on Alder Street','Cortes frescos en Alder Street','Alder Street 上的好手艺'],
+lead:["Haircuts, fades and beard trims. Book a chair in under a minute, or walk in and we'll fit you in when we can.",'Cortes, fades y arreglo de barba. Reserva en menos de un minuto o ven sin cita y te atendemos en cuanto podamos.','剪发、渐变推剪、修胡须。不到一分钟即可预约，也欢迎直接到店，有空位就为您服务。'],
+bookCut:['Book a cut','Reservar un corte','预约理发'],seePrices:['See prices','Ver precios','查看价格'],
+hPrices:['Services and prices','Servicios y precios','服务与价格'],
+hCuts:['Recent cuts','Cortes recientes','近期作品'],pCuts:['Sample drawings. Your own photos go here.','Dibujos de muestra. Aquí van tus propias fotos.','示例插图，这里会换成您店里的照片。'],
+ig:['Follow us on Instagram','Síguenos en Instagram','关注我们的 Instagram'],
+hTeam:['Meet the barbers','Conoce a los barberos','认识我们的理发师'],
+hBook:['Book your chair','Reserva tu silla','预约座位'],pBook:['Pick a service, a barber and a time. You pay at the shop after your cut.','Elige el servicio, el barbero y la hora. Pagas en la barbería después del corte.','选择服务、理发师和时间，剪完后到店付款。'],
+pChange:['Need to change something? Call','¿Necesitas cambiar algo? Llama al','需要更改预约？请致电'],
+lService:['Service','Servicio','服务'],lBarber:['Barber','Barbero','理发师'],lDay:['Day','Día','日期'],lTime:['Time','Hora','时间'],lName:['Your name','Tu nombre','您的姓名'],lPhone:['Phone number','Teléfono','电话号码'],
+send:['Request booking','Solicitar cita','提交预约'],
+hHours:['Opening hours','Horario','营业时间'],hFind:['Find us','Dónde estamos','店铺位置'],pFind:['On the corner, under the red, white and blue pole.','En la esquina, bajo el poste rojo, blanco y azul.','就在街角，红白蓝灯柱下面。'],
+i1:['Walk-ins welcome when a chair is free','Atendemos sin cita si hay una silla libre','有空位时欢迎直接到店'],i2:['Cash and cards accepted','Aceptamos efectivo y tarjeta','接受现金和刷卡'],i3:['Street parking out front','Estacionamiento en la calle','门前可路边停车'],
+getDir:['Get directions','Cómo llegar','查看路线'],callShop:['Call the shop','Llamar','致电本店'],
+foot:['Sample website. The shop, people, prices and contact details are made up.','Sitio de muestra. La barbería, las personas, los precios y los datos de contacto son ficticios.','示例网站。店铺、人物、价格和联系方式均为虚构。'],
+call:['Call','Llamar','电话'],dir:['Directions','Cómo llegar','路线'],book:['Book','Reservar','预约'],
+dCall:['Sample button. On your site, this calls your shop.','Botón de muestra. En tu sitio, llama a tu barbería.','示例按钮。在您的网站上，点击即可拨打店里电话。'],
+dMap:['Sample button. On your site, this opens directions to your shop.','Botón de muestra. En tu sitio, abre la ruta a tu barbería.','示例按钮。在您的网站上，点击即可打开到店路线。'],
+dIg:['Sample button. On your site, this opens your Instagram.','Botón de muestra. En tu sitio, abre tu Instagram.','示例按钮。在您的网站上，点击即可打开您的 Instagram。'],
+first:['First available','El primero disponible','最早有空的理发师'],min:['min','min','分钟'],closed:['Closed','Cerrado','休息'],today:['today','hoy','今天'],sign:['Open','Abierto','营业中'],
+isOpen:['Open now, closes at {t}','Abierto ahora, cierra a las {t}','营业中，{t} 关门'],later:['Closed now, opens today at {t}','Cerrado ahora, abre hoy a las {t}','现已休息，今天 {t} 开门'],next:['Closed now, opens {d} at {t}','Cerrado ahora, abre el {d} a las {t}','现已休息，{d} {t} 开门'],
+withB:['Book with {n}','Reservar con {n}','预约 {n}'],
+done:['{n}, you picked: {s}, {d}, {t}. This is a sample site, so no booking was sent.','{n}, elegiste: {s}, {d}, {t}. Este es un sitio de muestra, así que no se envió ninguna cita.','{n}，您选择了：{s}，{d}，{t}。这是示例网站，预约并未发送。']};
 const services=[
- ['Haircut',30,30,'Scissors or clippers, washed and styled'],
- ['Skin fade',38,45,'Blended down to the skin'],
- ['Beard trim',18,20,'Shaped, lined up and oiled'],
- ['Haircut and beard',44,50,'The full tidy-up in one visit'],
- ['Hot towel shave',35,40,'Straight razor and warm towels'],
- ['Kids haircut',22,25,'Ages 12 and under']];
+ [30,30,['Haircut','Corte de cabello','剪发'],['Scissors or clippers, washed and styled','Tijera o máquina, con lavado y peinado','剪刀或推子，含洗发和造型']],
+ [38,45,['Skin fade','Skin fade','贴皮渐变'],['Blended down to the skin','Degradado hasta la piel','两侧自然渐变至贴皮']],
+ [18,20,['Beard trim','Arreglo de barba','修胡须'],['Shaped, lined up and oiled','Forma, contorno y aceite','修形、勾边并涂护须油']],
+ [44,50,['Haircut and beard','Corte y barba','剪发加修胡须'],['The full tidy-up in one visit','Todo en una sola visita','一次全部打理好']],
+ [35,40,['Hot towel shave','Afeitado con toalla caliente','热毛巾剃须'],['Straight razor and warm towels','Navaja y toallas calientes','直剃刀配热毛巾']],
+ [22,25,['Kids haircut','Corte para niños','儿童剪发'],['Ages 12 and under','Hasta los 12 años','12 岁及以下']]];
 // Sunday first: [open hour, close hour], or null when closed
 const hours=[null,null,[9,18],[9,18],[9,19],[9,19],[8,16]];
-const holidays=['12-25','1-1']; // month-day, no bookings
-const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const holidays=['12-25','1-1']; // month-day, closed
+const barbers=[
+ ['Marcus',{bg:'#9ad4ec',skin:'#8a5a3c',hair:'#1b1512',cut:'top',fade:1,beard:1,coat:'#14212a'},['Skin fades and beards','Skin fades y barbas','贴皮渐变和胡须造型']],
+ ['Dee',{bg:'#f3c9c2',skin:'#c98d62',hair:'#3a2218',cut:'curls',coat:'#c93025'},['Curls and kids cuts','Rizos y cortes para niños','卷发和儿童剪发']],
+ ['Sam',{bg:'#d3eef7',skin:'#efc6a0',hair:'#262022',cut:'part',coat:'#1f6a93'},['Scissor cuts and hot towel shaves','Cortes a tijera y afeitados con toalla caliente','剪刀剪发和热毛巾剃须']]];
+const cuts=[
+ [{bg:'#d3eef7',skin:'#a86f49',hair:'#1d1613',cut:'top',fade:1},['Skin fade','Skin fade','贴皮渐变']],
+ [{bg:'#f3c9c2',skin:'#efc6a0',hair:'#2a2224',cut:'crop',fade:1},['Textured crop','Crop con textura','纹理短发']],
+ [{bg:'#9ad4ec',skin:'#7a4d33',hair:'#19120f',cut:'curls',fade:1},['Curls with a taper','Rizos con taper','卷发渐收']],
+ [{bg:'#f7dfa6',skin:'#e6b48a',hair:'#5a3420',cut:'pomp',fade:1,beard:1},['Pompadour and beard','Pompadour y barba','背头配胡须']],
+ [{bg:'#d3eef7',skin:'#f0caa8',hair:'#241d1f',cut:'part'},['Side part','Raya al lado','侧分']],
+ [{bg:'#f3c9c2',skin:'#94623f',hair:'#1b1512',cut:'buzz',beard:1},['Buzz cut','Corte al rape','寸头']]];
 
-const $=i=>document.getElementById(i), clock=m=>`${(m/60|0)%12||12}:${String(m%60).padStart(2,'0')} ${m<720?'AM':'PM'}`;
+const $=i=>document.getElementById(i),all=(s,f)=>document.querySelectorAll(s).forEach(f);
+let L=0;try{L=+localStorage.getItem('lang')||0}catch{}
+if(!T.h1[L])L=0;
+const loc=()=>['en-US','es-US','zh-CN'][L],t=(k,v={})=>T[k][L].replace(/\{(\w)\}/g,(_,x)=>v[x]);
+const clock=m=>new Date(2026,0,1,0,m).toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit',hour12:true});
+const wday=d=>new Date(2026,1,1+d).toLocaleDateString(loc(),{weekday:'long'}); // Feb 1 2026 is a Sunday
+const hoursOn=d=>holidays.includes(`${d.getMonth()+1}-${d.getDate()}`)?null:hours[d.getDay()];
+const nyNow=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));return {d:new Date(p.year,p.month-1,p.day),m:p.hour*60+p.minute}};
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+
+const hair={
+buzz:'<path d="M60 98C56 42 144 42 140 98C136 76 124 70 100 70S64 76 60 98z" opacity=".82"/>',
+top:'<path d="M64 76L62 42Q100 24 138 42L136 76Q100 62 64 76z"/>',
+crop:'<path d="M61 90C52 38 148 38 139 90L133 78 125 86 117 78 109 87 100 79 91 87 83 78 75 86 67 78z"/>',
+pomp:'<path d="M63 82C44 40 90 14 130 28 156 38 146 68 138 82 130 68 108 66 92 70 78 73 68 70 63 82z"/><path d="M76 58C84 36 110 32 130 42" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>',
+part:'<path d="M60 96C48 46 88 30 118 37 150 44 146 76 140 96 137 78 130 70 82 62 72 70 65 80 60 96z"/><path d="M82 62C84 52 88 46 94 41" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>',
+curls:[[66,72,13],[70,54,15],[86,42,16],[106,38,16],[125,46,16],[135,62,14],[137,77,10],[84,60,14],[102,56,15],[120,62,13]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')};
+const face=o=>`<svg viewBox="0 0 200 210" aria-hidden="true"><rect width="200" height="210" fill="${o.bg}"/>
+<path d="M22 210C24 176 58 172 100 172S176 176 178 210z" fill="${o.coat||'#fff'}"/><path d="M128 174C160 178 176 186 178 210H138z" opacity=".14"/>
+<path d="M82 148h36v28q-18 16-36 0z" fill="${o.skin}"/><path d="M82 160q18 14 36 0v10q-18 12-36 0z" opacity=".2"/>
+<ellipse cx="60" cy="108" rx="8" ry="12" fill="${o.skin}"/><ellipse cx="140" cy="108" rx="8" ry="12" fill="${o.skin}"/><ellipse cx="140" cy="108" rx="8" ry="12" opacity=".15"/>
+<path d="M62 88C62 48 138 48 138 88V120C138 150 118 166 100 166S62 150 62 120z" fill="${o.skin}"/>
+<g fill="${o.hair}">${o.fade?'<path d="M62 76L74 70 71 94H62zM138 76L126 70 129 94H138z" opacity=".6"/><path d="M62 94H71L69 110H62zM138 94H129L131 110H138z" opacity=".28"/>':''}
+${o.beard?'<path d="M62 110Q70 128 84 128 100 120 116 128 130 128 138 110V122C138 154 118 172 100 172S62 154 62 122z"/>':''}${hair[o.cut]}</g>
+<path d="M112 60C132 66 138 76 138 90V120C138 146 122 162 106 166 126 140 124 90 112 60z" opacity=".1"/>
+<path d="M76 96q8-6 16-1M108 95q8-5 16 1" fill="none" stroke="${o.hair}" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="106" r="3.600" fill="#14212a"/><circle cx="116" cy="106" r="3.600" fill="#14212a"/>
+<path d="M100 106l-4 15h7" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 138q11 8 22 0" fill="none" stroke="${o.beard?'#e9a08e':'#8b3a30'}" stroke-width="4" stroke-linecap="round"/></svg>`;
+
+const fill=(id,html)=>{const e=$(id),i=e.selectedIndex;e.innerHTML=html;if(i>0&&i<e.length)e.selectedIndex=i};
+const status=()=>{const {d,m}=nyNow(),h=hoursOn(d),on=!!h&&m>=h[0]*60&&m<h[1]*60;let s;
+ if(on)s=t('isOpen',{t:clock(h[1]*60)});else if(h&&m<h[0]*60)s=t('later',{t:clock(h[0]*60)});
+ else{let n=1;while(!hoursOn(plus(d,n)))n++;const x=plus(d,n);s=t('next',{d:wday(x.getDay()),t:clock(hoursOn(x)[0]*60)})}
+ all('.state',e=>{e.textContent=s;e.classList.toggle('on',on)});$('sign').textContent=on?t('sign'):t('closed');
+ $('hours').innerHTML=[1,2,3,4,5,6,0].map(w=>{const now=w===d.getDay(),r=now?h:hours[w],n=wday(w);return `<div${now?' class="now"':''}><dt>${n[0].toUpperCase()+n.slice(1)}${now?` (${t('today')})`:''}</dt><dd>${r?clock(r[0]*60)+' – '+clock(r[1]*60):t('closed')}</dd></div>`}).join('')};
+const days=[];{const {d}=nyNow();for(let i=1;days.length<8;i++)if(hoursOn(plus(d,i)))days.push(plus(d,i))}
+const times=()=>{const keep=$('time').value,s=services[$('service').value],[o,c]=hoursOn(days[$('day').value]),a=[];
+ for(let m=o*60;m+s[1]<=c*60;m+=30)a.push(m);
+ $('time').innerHTML=a.map(m=>`<option value="${m}">${clock(m)}</option>`).join('');if(a.includes(+keep))$('time').value=keep;
+ $('sum').textContent=`${s[2][L]}, ${s[1]} ${t('min')}, $${s[0]}`};
+const draw=()=>{document.documentElement.lang=['en','es','zh-Hans'][L];
+ all('[data-t]',e=>{e.textContent=t(e.dataset.t)});all('[data-l]',e=>e.setAttribute('aria-pressed',+e.dataset.l===L));
+ $('list').innerHTML=services.map(s=>`<div><b>${s[2][L]}</b><strong>$${s[0]}</strong><span>${s[3][L]}</span><span>${s[1]} ${t('min')}</span></div>`).join('');
+ $('gallery').innerHTML=cuts.map(c=>`<figure>${face(c[0])}<figcaption>${c[1][L]}</figcaption></figure>`).join('');
+ $('team').innerHTML=barbers.map((b,i)=>`<article>${face(b[1])}<div><h3>${b[0]}</h3><p>${b[2][L]}</p><a class="btn" href="#book" data-b="${i+1}">${t('withB',{n:b[0]})}</a></div></article>`).join('');
+ fill('service',services.map((s,i)=>`<option value="${i}">${s[2][L]}, $${s[0]}</option>`).join(''));
+ fill('barber',[t('first'),...barbers.map(b=>b[0])].map(b=>`<option>${b}</option>`).join(''));
+ fill('day',days.map((d,i)=>`<option value="${i}">${d.toLocaleDateString(loc(),{weekday:'short',month:'short',day:'numeric'})}</option>`).join(''));
+ $('done').textContent='';$('toast').textContent='';times();status()};
+
 $('aw').innerHTML=Array.from({length:16},(_,i)=>{const a=134+i*32.5,b=118+i*34.5;return `<path d="M${a} 172H${a+32.5}L${b+34.5} 222V230a17.25 13 0 0 1-34.5 0V222z" fill="${i%2?'#fff':'#2478a5'}"/>`}).join('')+'<path d="M118 222H670" stroke="#14212a" stroke-opacity=".22" stroke-width="3"/>';
-$('list').innerHTML=services.map(s=>`<div><b>${s[0]}</b><strong>$${s[1]}</strong><span>${s[3]}</span><span>${s[2]} min</span></div>`).join('');
-$('service').innerHTML=services.map((s,i)=>`<option value="${i}">${s[0]}, $${s[1]}</option>`).join('');
-const today=new Date();
-$('hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div${d===today.getDay()?' class="now"':''}><dt>${names[d]}${d===today.getDay()?' (today)':''}</dt><dd>${hours[d]?clock(hours[d][0]*60)+' to '+clock(hours[d][1]*60):'Closed'}</dd></div>`).join('');
-const days=[];
-for(let i=1;days.length<8;i++){const d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+i);if(hours[d.getDay()]&&!holidays.includes(`${d.getMonth()+1}-${d.getDate()}`))days.push(d)}
-$('day').innerHTML=days.map(d=>`<option value="${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}" data-w="${d.getDay()}">${d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</option>`).join('');
-const times=()=>{const keep=$('time').value,[o,c]=hours[$('day').selectedOptions[0].dataset.w],len=services[$('service').value][2],t=[];
- for(let m=o*60;m+len<=c*60;m+=30)t.push(clock(m));
- $('time').innerHTML=t.map(x=>`<option>${x}</option>`).join('');if(t.includes(keep))$('time').value=keep;sum()};
-const sum=()=>{const s=services[$('service').value];$('sum').textContent=`${s[0]}, ${s[2]} min, $${s[1]}`};
-$('day').addEventListener('change',times);$('service').addEventListener('change',times);times();
+draw();setInterval(status,60000);
+$('day').addEventListener('change',times);$('service').addEventListener('change',times);
+let timer;
+document.addEventListener('click',e=>{const l=e.target.closest('[data-l]'),d=e.target.closest('[data-demo]'),b=e.target.closest('[data-b]');
+ if(l){L=+l.dataset.l;try{localStorage.setItem('lang',L)}catch{}draw()}
+ if(d){$('toast').textContent=t(d.dataset.demo);clearTimeout(timer);timer=setTimeout(()=>{$('toast').textContent=''},4500)}
+ if(b)$('barber').selectedIndex=+b.dataset.b});
 $('form').addEventListener('submit',e=>{e.preventDefault();
- $('done').textContent=`${$('who').value.trim()}, you picked ${services[$('service').value][0].toLowerCase()} on ${$('day').selectedOptions[0].text} at ${$('time').value}. This is a sample site, so no booking was sent.`;
- e.target.reset();times()});
+ const b=$('barber').selectedIndex,s=services[$('service').value][2][L]+(b?(L===2?'，':', ')+barbers[b-1][0]:'');
+ const msg=t('done',{n:$('who').value.trim(),s,d:$('day').selectedOptions[0].text,t:$('time').selectedOptions[0].text}).replace('..','.');
+ e.target.reset();times();$('done').textContent=msg});
 }
 </script>
 </body>
