@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample site for Sunset All Stars Barber Shop</title>
+<meta name="description" content="A sample website made for Sunset All Stars Barber Shop. Not the shop's official website.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A sample website for Sunset All Stars Barber Shop">
+<meta property="og:description" content="Services, booking, hours and directions in English and Spanish. Not the official website.">
+<meta property="og:url" content="https://jimmyr4621.github.io/barbershop/sunset-all-stars/">
+<meta property="og:image" content="https://jimmyr4621.github.io/barbershop/sunset-all-stars/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Drawing of the Sunset All Stars barbershop on a Brooklyn block at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#120d0c;--panel:#1f1715;--ink:#fbf3e6;--soft:#cdbfae;--gold:#f2b63c;--red:#c32a20;--line:#4a3a33;
+--big:"Alfa Slab One",Rockwell,Georgia,serif;--txt:Barlow,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--txt);overflow-x:clip}
+h1,h2{font-family:var(--big);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,70px)}h2{font-size:clamp(30px,4vw,44px)}
+p{margin:0;max-width:58ch}a{color:inherit}
+.in{max-width:1180px;margin:auto;padding-inline:max(18px,4vw)}
+section{padding-block:clamp(44px,6vw,84px)}
+.note{background:var(--gold);color:#1c1206;font-weight:600;font-size:15px;padding:9px 0}.note p{max-width:1180px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 24px;padding-block:12px}
+nav b{font:400 20px var(--big);flex:1 1 auto}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+.lang{display:flex;border:2px solid var(--ink);border-radius:4px}
+.lang button{border:0;background:none;color:inherit;font:700 15px var(--txt);min-width:46px;min-height:40px;cursor:pointer}
+.lang [aria-pressed=true]{background:var(--ink);color:#1c1206}
+.hero{background:linear-gradient(#2a1220,#7a2230 48%,#d9562c 82%,#f2a03c);position:relative;overflow:hidden}
+.say{display:grid;gap:18px;justify-items:start;padding-block:clamp(26px,4vw,52px) 30px;position:relative;z-index:1}
+.say h1{max-width:12ch}.say p{font-size:20px}
+.stars{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-weight:700}.stars svg{width:132px;height:24px;fill:var(--gold)}
+.scene{display:block;width:100%;height:auto;min-height:190px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:4px;background:var(--gold);color:#1c1206;font:700 18px var(--txt);text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffcb60}.btn.alt{background:#120d0c;color:var(--ink)}.btn.alt:hover{background:#33241f}
+.state{display:flex;align-items:center;gap:10px;font-weight:700}
+.state::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);flex:none}.state.on::before{background:#58c777}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sub{color:var(--soft);margin-top:12px}
+.menu{margin:26px 0 0;padding:0;list-style:none;columns:2;column-gap:60px}
+.menu li{break-inside:avoid;display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:21px;font-weight:600}
+.menu span{color:var(--gold);font-size:17px;white-space:nowrap}
+.oil{background:var(--red)}
+.oil .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.oil .sub{color:#fff}.oil dl{margin:20px 0 0}.oil dl div{border-color:#ffffff66}
+dl{margin:22px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+dd{margin:0;text-align:right}.now{color:var(--gold);font-weight:700}
+.oil svg{display:block;width:100%;max-width:400px;height:auto;margin:auto}
+.book .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(26px,5vw,70px);align-items:start}
+form{background:var(--panel);border-radius:6px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:16px}
+input,select{width:100%;min-height:50px;padding:0 12px;border:2px solid #7c665a;border-radius:4px;background:#120d0c;color:var(--ink);font:17px var(--txt)}
+form .btn,#done{grid-column:1/-1}#done{max-width:none;font-weight:600}#done:empty{display:none}
+.find{background:var(--panel)}.find .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,70px)}
+.addr{font:400 clamp(22px,3vw,30px)/1.25 var(--big);margin:20px 0}
+.find .state{margin-top:16px}
+footer{padding-block:26px;color:var(--soft);font-size:15px}footer p{max-width:1180px}
+.bar{display:none}
+@media(max-width:760px){.oil .in,.book .in,.find .in{grid-template-columns:minmax(0,1fr)}.menu{columns:1}
+nav{gap:0 20px}nav b{flex-basis:calc(100% - 130px)}nav a{order:3}
+body{padding-bottom:62px}
+.bar{display:grid;grid-template-columns:1fr 1.35fr 1fr;position:fixed;z-index:5;inset:auto 0 0;background:#120d0c;border-top:2px solid var(--gold)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:60px;font-weight:700;text-decoration:none;white-space:nowrap}.bar a:last-child{background:var(--gold);color:#1c1206}}
+@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="note"><p class="in" data-t="note"></p></div>
+<header class="hero"><div class="in">
+<nav><b>Sunset All Stars</b><a href="#services" data-t="nServ"></a><a href="#book" data-t="nBook"></a><a href="#find" data-t="nFind"></a>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="0" aria-label="English">EN</button><button type="button" data-l="1" aria-label="Español">ES</button></div></nav>
+<div class="say">
+<div class="stars"><svg viewBox="0 0 110 20" aria-hidden="true"><path id="st" d="M10 1l2.700 6 6.300.700-4.700 4.300 1.300 6.500L10 15.300 4.400 18.500 5.700 12 1 7.700 7.300 7z"/><use href="#st" x="22"/><use href="#st" x="44"/><use href="#st" x="66"/><use href="#st" x="88"/></svg><span data-t="rate"></span></div>
+<h1 data-t="h1"></h1><p data-t="lead"></p>
+<div class="state"></div>
+<div class="row"><a class="btn" href="#book" data-t="cta"></a><a class="btn alt" href="tel:+13474995257" data-t="callN"></a></div>
+</div></div>
+<svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing of a barbershop on a Brooklyn block at sunset">
+<circle cx="820" cy="190" r="150" fill="#ffcf5c"/><circle cx="820" cy="190" r="190" fill="#ffcf5c" opacity=".22"/>
+<path d="M0 150h90v-34h70v50h84v-70h76v48h92v-26h70v62h96v-84h64v60h110v-30h90v46h84v-60h70v40h92v-24h82v52h30v120H0z" fill="#5c1c2a"/>
+<path d="M0 206h150v-28h170v28h110v90H0zM770 296V190h170v-20h130v30h130v96z" fill="#30131c"/>
+<g fill="#f2a03c" opacity=".75"><path d="M30 224h18v26H30zM78 224h18v26H78zM176 200h18v26h-18zM226 200h18v26h-18zM276 200h18v26h-18zM800 212h18v26h-18zM960 192h18v26h-18zM1010 192h18v26h-18zM1110 222h18v26h-18z"/></g>
+<rect x="430" y="96" width="340" height="190" fill="#120d0c"/><rect x="418" y="86" width="364" height="14" fill="#f2b63c"/>
+<rect x="446" y="112" width="308" height="44" fill="#c32a20"/><text x="600" y="143" text-anchor="middle" font-family="Alfa Slab One,Rockwell,serif" font-size="25" fill="#fff" textLength="276" lengthAdjust="spacingAndGlyphs">Sunset All Stars</text>
+<rect x="490" y="172" width="168" height="92" fill="#ffd98a"/><rect x="684" y="172" width="62" height="114" fill="#ffd98a"/><path d="M715 172v114" stroke="#120d0c" stroke-width="4"/>
+<path d="M548 264v-14h-16v-8h44v8h-16v14zM530 230h44v12h-44zM568 190h12l-4 44h-12zM600 188h40v34h-40z" fill="#5c1c2a"/>
+<clipPath id="pc"><rect x="450" y="182" width="20" height="70"/></clipPath><rect x="450" y="182" width="20" height="70" fill="#fff"/><g clip-path="url(#pc)" stroke-width="8"><path d="M440 206l40-24M440 254l40-24" stroke="#c32a20"/><path d="M440 230l40-24M440 278l40-24" stroke="#2a62a8"/></g><path d="M446 182q14-20 28 0zM446 252h28q-14 18-28 0z" fill="#f2b63c"/>
+<rect y="284" width="1200" height="16" fill="#120d0c"/></svg></header>
+
+<main>
+<section id="services"><div class="in"><h2 data-t="hServ"></h2><p class="sub" data-t="pServ"></p><ul class="menu" id="menu"></ul></div></section>
+<section class="oil"><div class="in"><div><h2 data-t="hOil"></h2><p class="sub" data-t="pOil"></p><dl id="oil"></dl></div>
+<svg viewBox="0 0 400 270" aria-hidden="true"><ellipse cx="200" cy="246" rx="170" ry="14" opacity=".3"/><path d="M84 96h84v136q0 12-12 12H96q-12 0-12-12zM232 96h84v136q0 12-12 12h-60q-12 0-12-12z" fill="#120d0c"/><path d="M150 96h18v136q0 12-12 12h-6zM298 96h18v136q0 12-12 12h-6z" fill="#fff" opacity=".1"/><path d="M106 74h40v22h-40zM254 74h40v22h-40z" fill="#f2b63c"/><path d="M116 74V44q0-18 10-18t10 18v30zM264 74V44q0-18 10-18t10 18v30z" fill="#120d0c"/><rect x="84" y="126" width="84" height="82" fill="#fbf3e6"/><rect x="232" y="126" width="84" height="82" fill="#f2b63c"/><use href="#st" transform="translate(108 134) scale(1.800)" fill="#c32a20"/><use href="#st" transform="translate(256 134) scale(1.800)" fill="#120d0c"/><g font-family="Barlow,system-ui,sans-serif" font-weight="700" font-size="13.5" text-anchor="middle" fill="#120d0c"><text x="126" y="195" data-t="b1"></text><text x="274" y="195" data-t="b2"></text></g></svg></div></section>
+<section class="book" id="book"><div class="in"><div><h2 data-t="hBook"></h2><p class="sub" data-t="pBook"></p></div>
+<form id="form"><label for="service"><span data-t="lServ"></span><select id="service"></select></label><label for="day"><span data-t="lDay"></span><select id="day"></select></label><label for="time"><span data-t="lTime"></span><select id="time"></select></label><label for="who"><span data-t="lName"></span><input id="who" autocomplete="name" required></label><button class="btn" data-t="send"></button><p id="done" role="status"></p></form></div></section>
+<section class="find" id="find"><div class="in"><div><h2 data-t="hHours"></h2><div class="state"></div><dl id="hours"></dl></div>
+<div><h2 data-t="hFind"></h2><p class="addr">369 50th St<br>Brooklyn, NY 11220</p><p class="addr">(347) 499-5257</p>
+<div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Sunset+All+Stars+Barber+Shop+369+50th+St+Brooklyn+NY+11220" target="_blank" rel="noopener" data-t="dir"></a><a class="btn alt" href="https://www.instagram.com/sunsetallstarbarbershop/" target="_blank" rel="noopener">Instagram</a></div></div></div></section>
+</main>
+<footer><p class="in" data-t="foot"></p></footer>
+<div class="bar"><a href="tel:+13474995257" data-t="call"></a><a href="https://www.google.com/maps/search/?api=1&query=Sunset+All+Stars+Barber+Shop+369+50th+St+Brooklyn+NY+11220" target="_blank" rel="noopener" data-t="dirS"></a><a href="#book" data-t="nBook"></a></div>
+<script>
+{
+// Every text is [English, Spanish]
+const T={
+note:["Sample made for Sunset All Stars. This is not the shop's official website.",'Muestra hecha para Sunset All Stars. No es el sitio oficial de la barbería.'],
+nServ:['Services','Servicios'],nBook:['Book','Reservar'],nFind:['Hours','Horario'],
+rate:['5.0 from 1,304 Google reviews','5.0 con 1,304 reseñas en Google'],
+h1:["Sunset Park's five-star barbershop",'La barbería cinco estrellas de Sunset Park'],
+lead:['Walk in any day of the week, or book your chair before you come.','Ven sin cita cualquier día de la semana o reserva tu silla antes de llegar.'],
+cta:['Book a chair','Reservar silla'],callN:['Call (347) 499-5257','Llamar (347) 499-5257'],
+hServ:['Services','Servicios'],pServ:['Example list. Your real services and prices go here.','Lista de ejemplo. Aquí van tus servicios y precios reales.'],price:['Your price','Tu precio'],
+hOil:['Take the shave home','Llévate la afeitada a casa'],pOil:["The shop's own shave oil and aftershave, with prices from your Instagram post.",'El aceite de afeitar y el aftershave de la barbería, con los precios de tu publicación de Instagram.'],
+b1:['Shave oil','Aceite'],b2:['Aftershave','Aftershave'],
+hBook:['Book your chair','Reserva tu silla'],pBook:['Customers pick a service, day and time here instead of calling. This sample form does not send anything.','Aquí tus clientes eligen servicio, día y hora sin tener que llamar. Este formulario de muestra no envía nada.'],
+lServ:['Service','Servicio'],lDay:['Day','Día'],lTime:['Time','Hora'],lName:['Your name','Tu nombre'],send:['Request booking','Solicitar cita'],
+hHours:['Opening hours','Horario'],hFind:['Find the shop','Dónde estamos'],dir:['Get directions','Cómo llegar'],dirS:['Directions','Cómo llegar'],call:['Call','Llamar'],
+foot:["Sample website, not the shop's official site. Hours, address and rating are from Google Maps, December 2026.",'Sitio de muestra, no es el sitio oficial. Horario, dirección y calificación de Google Maps, diciembre de 2026.'],
+today:['today','hoy'],on:['Open now, closes at {t}','Abierto ahora, cierra a las {t}'],later:['Closed now, opens today at {t}','Cerrado ahora, abre hoy a las {t}'],next:['Closed now, opens tomorrow at {t}','Cerrado ahora, abre mañana a las {t}'],
+hol:['Holiday hours may differ, so call first','El horario puede cambiar hoy por ser feriado. Llama primero.'],
+done:['{n}, you picked: {s}, {d}, {t}. This is a sample, so no booking was sent.','{n}, elegiste: {s}, {d}, {t}. Es una muestra, así que no se envió ninguna cita.']};
+const services=[['Haircut','Corte de cabello'],['Fade','Fade'],['Beard trim','Arreglo de barba'],['Haircut and beard','Corte y barba'],['Shave','Afeitado'],['Kids haircut','Corte para niños']];
+const oils=[[['Shave oil','Aceite de afeitar'],'$25'],[['Aftershave','Aftershave'],'$25'],[['One of each','Uno de cada uno'],'$40']];
+// Minutes after midnight, Sunday first (from Google Maps)
+const hours=[[630,990],[510,1260],[510,1260],[510,1260],[510,1320],[510,1380],[510,1380]];
+const holidays=['12-25','1-1'];
+const $=i=>document.getElementById(i),all=(s,f)=>document.querySelectorAll(s).forEach(f);
+let L=0;
+const loc=()=>L?'es-US':'en-US',t=(k,v={})=>T[k][L].replace(/\{(\w)\}/g,(_,x)=>v[x]);
+const clock=m=>new Date(2026,0,1,0,m).toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit',hour12:true});
+const hol=d=>holidays.includes(`${d.getMonth()+1}-${d.getDate()}`),plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const now=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));return{d:new Date(p.year,p.month-1,p.day),m:p.hour*60+p.minute}};
+const days=[];for(let i=1;days.length<7;i++){const x=plus(now().d,i);if(!hol(x))days.push(x)}
+const status=()=>{const{d,m}=now(),h=hours[d.getDay()],on=!hol(d)&&m>=h[0]&&m<h[1],n=plus(d,1);
+ const s=hol(d)||(m>=h[1]&&hol(n))?t('hol'):on?t('on',{t:clock(h[1])}):m<h[0]?t('later',{t:clock(h[0])}):t('next',{t:clock(hours[n.getDay()][0])});
+ all('.state',e=>{e.textContent=s;e.classList.toggle('on',on)});
+ $('hours').innerHTML=[1,2,3,4,5,6,0].map(w=>{const n=new Date(2026,1,1+w).toLocaleDateString(loc(),{weekday:'long'}),c=w===d.getDay();return`<div${c?' class="now"':''}><dt>${n[0].toUpperCase()+n.slice(1)}${c?` (${t('today')})`:''}</dt><dd>${clock(hours[w][0])} – ${clock(hours[w][1])}</dd></div>`}).join('')};
+const times=()=>{const k=$('time').value,[o,c]=hours[days[$('day').value].getDay()],a=[];for(let m=o;m+30<=c;m+=30)a.push(m);$('time').innerHTML=a.map(m=>`<option value="${m}">${clock(m)}</option>`).join('');if(a.includes(+k))$('time').value=k};
+const fill=(id,h)=>{const e=$(id),i=e.selectedIndex;e.innerHTML=h;if(i>0)e.selectedIndex=i};
+const draw=()=>{document.documentElement.lang=L?'es':'en';all('[data-t]',e=>{e.textContent=t(e.dataset.t)});all('[data-l]',e=>e.setAttribute('aria-pressed',+e.dataset.l===L));
+ $('menu').innerHTML=services.map(s=>`<li>${s[L]}<span>${t('price')}</span></li>`).join('');
+ $('oil').innerHTML=oils.map(o=>`<div><dt>${o[0][L]}</dt><dd><b>${o[1]}</b></dd></div>`).join('');
+ fill('service',services.map(s=>`<option>${s[L]}</option>`).join(''));
+ fill('day',days.map((d,i)=>`<option value="${i}">${d.toLocaleDateString(loc(),{weekday:'short',month:'short',day:'numeric'})}</option>`).join(''));
+ $('done').textContent='';times();status()};
+draw();setInterval(status,60000);
+$('day').addEventListener('change',times);
+all('[data-l]',b=>b.addEventListener('click',()=>{L=+b.dataset.l;draw()}));
+$('form').addEventListener('submit',e=>{e.preventDefault();const g=i=>$(i).selectedOptions[0].text,msg=t('done',{n:$('who').value.trim(),s:g('service'),d:g('day'),t:g('time')}).replace('..','.');e.target.reset();times();$('done').textContent=msg});
+}
+</script>
+</body>
+</html>
